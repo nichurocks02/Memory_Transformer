@@ -1,0 +1,14 @@
+# DeepSpeed ZeRO-3 config for six idle B200 cards: 1 2 3 5 6 7
+compute_environment: LOCAL_MACHINE
+
+distributed_type: DEEPSPEED
+deepspeed_config:
+  zero_stage: 3              # partitions model params across GPUs
+  offload_param: false
+  offload_optimizer: false
+
+num_processes: 6
+gpu_ids: 1,2,3,5,6,7
+
+mixed_precision: bf16        # B200 favours bfloat16
+main_training_function: main # <leave default>
